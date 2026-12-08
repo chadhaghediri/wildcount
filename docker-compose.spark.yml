@@ -1,0 +1,63 @@
+services:
+  spark-master:
+    image: quay.io/jupyter/pyspark-notebook:latest
+    container_name: spark-master
+    hostname: spark-master
+    command: /usr/local/spark/bin/spark-class org.apache.spark.deploy.master.Master --host spark-master
+    ports:
+      - "8080:8080"
+    mem_limit: 1g
+    networks:
+      - hadoop-net
+
+  spark-worker1:
+    image: quay.io/jupyter/pyspark-notebook:latest
+    container_name: spark-worker1
+    hostname: spark-worker1
+    command: /usr/local/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077 --cores 1 --memory 1g
+    mem_limit: 1536m
+    environment:
+      SPARK_WORKER_DIR: /tmp/spark-work
+    depends_on:
+      - spark-master
+    networks:
+      - hadoop-net
+
+  spark-worker2:
+    image: quay.io/jupyter/pyspark-notebook:latest
+    container_name: spark-worker2
+    hostname: spark-worker2
+    command: /usr/local/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077 --cores 1 --memory 1g
+    mem_limit: 1536m
+    environment:
+      SPARK_WORKER_DIR: /tmp/spark-work
+    depends_on:
+      - spark-master
+    networks:
+      - hadoop-net
+
+  driver:
+    image: quay.io/jupyter/pyspark-notebook:latest
+    container_name: driver
+    hostname: driver
+    command: sleep infinity
+    volumes:
+      - ./data:/data
+      - ./jobs:/jobs
+    mem_limit: 2g
+    depends_on:
+      - spark-master
+    networks:
+      - hadoop-net
+
+  dashboard:
+    build: ./dashboard
+    container_name: dashboard
+    ports:
+      - "8501:8501"
+    mem_limit: 512m
+    environment:
+      ANALYST_PASSWORD: ${ANALYST_PASSWORD}
+      GOVERNANCE_PASSWORD: ${GOVERNANCE_PASSWORD}
+    networks:
+      - hadoop-net

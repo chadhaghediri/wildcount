@@ -1,0 +1,7 @@
+.env
+data/observations.csv
+data/species.csv
+data/observers.csv
+__pycache__/
+*.pyc
+data/0000679-*.csv
