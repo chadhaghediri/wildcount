@@ -71,5 +71,5 @@ Users: analyst (Analytics page) and steward (Analytics and Governance pages). Th
 
 Observations derived from GBIF (Tunisia, 2015-2025), completed with generated rows.
 Park coordinates are approximate.
-GBIF DOI and download date: to be added.
 Source: GBIF.org (3 December 2026) GBIF Occurrence Download https://doi.org/10.15468/dl.5e7hup
+Licences kept: CC0 and CC BY 4.0 only.
